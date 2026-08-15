@@ -1,0 +1,48 @@
+module ALU_4bits(a,b,sel,y,carry,zero);
+  input [3:0]a,b; 
+  input[2:0]sel; 
+  output reg[3:0]y;
+  output reg carry; 
+  output zero;
+  
+  always@(*)
+    begin 
+       carry=1'b0;
+        y = 4'b0000;
+       
+       case(sel)
+           3'b000:
+              {carry,y} = a+b;
+              
+           3'b001:
+               {carry,y} = a-b;
+           
+           3'b010:
+                y=a&b;
+                
+           3'b011:
+                y=a|b;
+                
+           3'b100:
+                 y= ~(a&b);
+                 
+           3'b101:
+                  y=~(a|b);
+                 
+           3'b110:
+                  y= ~a;
+                  
+           3'b111:
+                  y=a^b; 
+           default: 
+               begin
+                   y=4'b0000;
+                   carry = 1'b0;
+               end
+                   
+      endcase 
+     end 
+     
+    assign zero = (y == 4'b0000);        
+               
+endmodule
